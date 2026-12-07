@@ -1,0 +1,52 @@
+/* Nevaxil V3 — professional refinement layer (loads after style.css) */
+:root{--muted:#b3b7c9;--muted-2:#8d93a9;--line:rgba(255,255,255,.13)}
+body{font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body[dir=rtl],body[dir=rtl] h1,body[dir=rtl] h2,body[dir=rtl] h3,body[dir=rtl] .button,body[dir=rtl] small,body[dir=rtl] b{font-family:"Cairo",sans-serif}
+body[dir=rtl] *{letter-spacing:0!important}
+body[dir=rtl] h1,body[dir=rtl] h2{line-height:1.35}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.site-header{transition:box-shadow .25s,background .25s}
+.site-header.is-scrolled{box-shadow:0 10px 30px rgba(0,0,0,.35);background:rgba(9,11,18,.96)}
+.desktop-nav a{font-size:14px}
+.language-button{font-size:14px}
+.button{font-size:14px;min-height:52px;border-radius:10px}
+.button-small{font-size:13px;min-height:44px}
+.eyebrow{font-size:12px;letter-spacing:1.4px;color:#c4c7d6}
+.hero-copy h1{letter-spacing:-2px}
+.hero-lead{font-size:18px;line-height:1.8;max-width:540px}
+.hero-footnote{font-size:13px}
+.section-heading>p,.contact-intro>p,.inner-lead{font-size:16px;line-height:1.8;max-width:420px}
+.filter-button{font-size:14px;padding:11px 18px;border-radius:999px}
+.project-count{font-size:12px}
+.portfolio-art{border-radius:16px}
+.portfolio-info h3{font-size:19px}.portfolio-info p{font-size:14px}
+.portfolio-disclaimer{border-radius:12px}.portfolio-disclaimer p{font-size:13px}
+.art-index{font-size:11px}
+.service-detail,.principle,.values-grid article,.about-end,.service-callout,.project-form{border-radius:16px}
+.service-detail>p{font-size:15px}.service-detail ul{font-size:14px;gap:10px}
+.service-detail h3{font-size:22px}
+.timeline-content>span{font-size:12px}.timeline-content>p{font-size:15px}
+.step-output{font-size:13px}.step-output b{font-size:11px}
+.principle h3{font-size:17px}.principle p,.values-grid p{font-size:14px;line-height:1.75}
+.about-copy p{font-size:16px;line-height:1.85}
+.project-form label{font-size:14px;gap:9px}
+.project-form input,.project-form select,.project-form textarea{font-size:16px;padding:14px;border-radius:10px}
+.form-heading{font-size:12px}.form-status{font-size:14px;min-height:20px}.form-note{font-size:12px}
+.contact-direct span{font-size:13px}.contact-direct a{font-size:17px}
+.footer-links a{font-size:14px}.footer-links>b{font-size:12px}
+.footer-main>div:first-child>p{font-size:14px}.footer-bottom{font-size:12px}
+.drawer-link-copy b{font-size:19px}.drawer-link-copy small{font-size:13px}
+.drawer-intro p{font-size:15px}.drawer-quicklinks a{font-size:13px}
+.drawer-socials a,.drawer-language{font-size:13px}
+.capability-strip>div{font-size:12px}
+/* Hero: replace the odd skewed 3D cube with a clean flat mark */
+.hero-index>span:last-child,.form-heading>span:last-child,.visual-orbit,.visual-spark,.object-side,.object-top{display:none}
+.hero-object{transform:none;filter:drop-shadow(0 30px 50px rgba(100,70,230,.35))}
+.object-face{inset:0;border-radius:44px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.hero-object{width:230px;height:230px}
+.visual-caption{border-radius:12px}.visual-caption small{font-size:11px}.visual-caption b{font-size:14px}
+@media(max-width:720px){
+  .hero-lead{font-size:16px}.hero-copy h1{font-size:clamp(40px,11vw,54px)}
+  .button{width:100%;justify-content:space-between}.hero-actions .button{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){.button:hover,.service-detail:hover{transform:none}}
