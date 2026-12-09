@@ -134,41 +134,51 @@
   }));
 
   const form = $("#projectForm");
-  form?.addEventListener("submit", async event => {
+  form?.addEventListener("submit", event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
-    const status = $("#formStatus");
-    const submit = $('button[type="submit"]', form);
-    const dict = translations[currentLang] || translations.en;
-    const honeypot = form.elements.namedItem("bot-field");
-    if (honeypot && honeypot.value.trim()) return;
 
+    const data = new FormData(form);
+    const honeypot = data.get("bot-field");
+    if (String(honeypot || "").trim()) return;
+
+    const dict = translations[currentLang] || translations.en;
+    const email = config.email || "feroun39@gmail.com";
+    const studioName = config.studioName || "Nevaxil";
+    const isArabic = currentLang === "ar";
+
+    const subject = isArabic
+      ? `استفسار مشروع - ${studioName}`
+      : `Project enquiry - ${studioName}`;
+
+    const body = isArabic
+      ? [
+          `الاسم: ${data.get("name") || ""}`,
+          `البريد الإلكتروني: ${data.get("email") || ""}`,
+          `الخدمة المطلوبة: ${data.get("service") || ""}`,
+          "",
+          "تفاصيل المشروع:",
+          data.get("brief") || ""
+        ].join("\n")
+      : [
+          `Name: ${data.get("name") || ""}`,
+          `Email: ${data.get("email") || ""}`,
+          `Service: ${data.get("service") || ""}`,
+          "",
+          "Project details:",
+          data.get("brief") || ""
+        ].join("\n");
+
+    const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    const status = $("#formStatus");
     if (status) {
-      status.textContent = "";
-      status.classList.remove("is-error", "is-success");
+      status.textContent = dict.formSuccess || "Your email app should open now.";
+      status.classList.remove("is-error");
+      status.classList.add("is-success");
     }
-    if (submit) submit.disabled = true;
-    try {
-      const body = new URLSearchParams(new FormData(form)).toString();
-      const response = await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body
-      });
-      if (!response.ok) throw new Error(`Form submission failed (${response.status})`);
-      if (status) {
-        status.textContent = dict.formSuccess || "Your message has been sent to the studio.";
-        status.classList.add("is-success");
-      }
-      form.reset();
-    } catch (error) {
-      if (status) {
-        status.textContent = dict.formError || "Your message could not be sent. Please try again.";
-        status.classList.add("is-error");
-      }
-    } finally {
-      if (submit) submit.disabled = false;
-    }
+
+    window.location.href = mailto;
   });
 
   const header = $(".site-header");
