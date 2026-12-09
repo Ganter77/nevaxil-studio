@@ -50,3 +50,91 @@ body[dir=rtl] h1,body[dir=rtl] h2{line-height:1.35}
   .button{width:100%;justify-content:space-between}.hero-actions .button{flex:1 1 100%}
 }
 @media(prefers-reduced-motion:reduce){.button:hover,.service-detail:hover{transform:none}}
+
+/* Nevaxil cleanup: compact mobile navigation and balanced footer */
+.site-drawer{top:12px;bottom:auto;inset-inline-end:12px;width:min(280px,calc(100vw - 64px));max-height:calc(100dvh - 24px);height:auto;min-height:0;padding:12px 16px 14px;border:1px solid rgba(169,145,255,.26);border-radius:14px;overflow-y:auto;transform:translateX(115%);box-shadow:0 22px 65px rgba(0,0,0,.48)}
+html[dir=rtl] .site-drawer{transform:translateX(-115%)}
+body.drawer-open .site-drawer{transform:translateX(0)}
+.drawer-top{justify-content:flex-end;padding:0 0 8px;border-bottom:0}
+.drawer-close{width:32px;height:32px;font-size:21px}
+.drawer-nav{border-top:1px solid var(--line)}
+.drawer-nav>a{display:flex;align-items:center;min-height:48px;padding:11px 8px;border-bottom:1px solid var(--line);font-size:15px;font-weight:600;color:var(--text)}
+.drawer-nav>a:hover,.drawer-nav>a[aria-current=page]{padding-inline:13px;background:linear-gradient(90deg,rgba(139,108,255,.13),transparent)}
+.drawer-nav>a:last-child{border-bottom:0}
+.footer-main{grid-template-columns:1.4fr 1fr;gap:40px}
+.footer-bottom{justify-content:space-between}
+.form-honeypot{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.portfolio-art{cursor:default}
+.portfolio-art label{pointer-events:none}
+.process-end{margin-top:38px}
+@media(max-width:720px){.site-drawer{width:min(270px,calc(100vw - 56px));padding:10px 14px 12px}.footer-main{grid-template-columns:1fr;gap:25px}.footer-main>div:first-child{grid-column:auto}.drawer-nav>a{min-height:46px}.process-end{margin-top:18px}}
+
+.form-status.is-success{color:#69d9b2}.form-status.is-error{color:#ff9b9b}.form-submit:disabled{opacity:.65;cursor:wait}
+
+/* Mockup labels are visual details, not interactive controls. */
+.restaurant-layout>.mockup-cta,.commerce-window>.mockup-cta{position:absolute;bottom:23px;left:25px;display:inline-block;background:transparent;color:#f7eee7;font-size:8px;letter-spacing:1.1px;padding:0 0 5px;border-bottom:1px solid rgba(255,255,255,.58);pointer-events:none}
+.commerce-window>.mockup-cta{bottom:17px;left:20px;color:#e7e4f0}
+body[dir=rtl] .restaurant-layout>.mockup-cta,body[dir=rtl] .commerce-window>.mockup-cta{left:auto;right:20px}
+.home-hero{padding-bottom:60px}
+@media(max-width:720px){.home-hero{padding-bottom:45px}}
+@media(max-width:720px){
+  .header-tools{gap:8px}
+  .header-tools>.button{display:inline-flex;min-height:36px;padding-inline:9px;font-size:10px;gap:5px;white-space:nowrap}
+  .menu-trigger{width:36px;height:36px}
+  .language-button{padding:6px;font-size:12px}
+}
+@media(max-width:350px){.header-tools>.button{display:none}}
+
+
+/* Nevaxil Lime identity — balanced application */
+:root{
+  --bg:#101411;
+  --bg-soft:#151B17;
+  --panel:#1B221D;
+  --panel-hi:#242D26;
+  --text:#F0F3EE;
+  --muted:#ADB7AE;
+  --muted-2:#7F8C81;
+  --line:rgba(225,241,225,.13);
+  --purple:#B7F34A;
+  --purple-hi:#D0FF70;
+  --cyan:#B7F34A;
+}
+.site-header{background:rgba(16,20,17,.91)}
+.site-header.is-scrolled{background:rgba(16,20,17,.97)}
+.brand-symbol i{background:linear-gradient(180deg,#D0FF70,#9BCF32)}
+.brand-word>span{color:var(--purple)}
+.desktop-nav a:after{background:var(--purple)}
+.button-primary{background:linear-gradient(115deg,#9BCF32,#C6F45A);color:#11170D;box-shadow:0 9px 27px rgba(183,243,74,.16)}
+.button-primary:hover{box-shadow:0 13px 34px rgba(183,243,74,.25)}
+.button-outline{border-color:rgba(183,243,74,.42)}
+.button-outline:hover{background:rgba(183,243,74,.09);border-color:var(--purple)}
+.menu-trigger:hover{border-color:var(--purple);background:rgba(183,243,74,.09)}
+.drawer-backdrop{background:rgba(2,7,3,.76)}
+.site-drawer{background:radial-gradient(ellipse at 100% 0%,rgba(183,243,74,.10),transparent 39%),linear-gradient(155deg,#202920 0%,#171E18 60%,#111711 100%);border-inline-start-color:rgba(183,243,74,.24)}
+.drawer-close:hover{background:var(--purple);border-color:var(--purple);color:#11170D}
+.drawer-kicker,.drawer-number,.drawer-quicklinks a b,.drawer-language i,.drawer-socials a:hover{color:var(--purple)}
+.drawer-nav>a:before{background:linear-gradient(90deg,rgba(183,243,74,.13),transparent)}
+h1 em,h2 em{color:var(--purple)}
+.eyebrow i,.availability i{background:var(--purple);box-shadow:0 0 13px rgba(183,243,74,.42)}
+.hero-index i{background:linear-gradient(90deg,var(--purple),transparent)}
+.portfolio-card:hover .portfolio-arrow{background:var(--purple);border-color:var(--purple);color:#11170D}
+.service-icon{border-color:rgba(183,243,74,.32);background:rgba(183,243,74,.08);color:#D0FF70}
+.service-detail:hover{border-color:rgba(183,243,74,.45)}
+.service-detail li::marker{color:var(--purple)}
+.timeline-marker{border-color:rgba(183,243,74,.5);background:rgba(183,243,74,.09);color:#D0FF70}
+.project-form input:focus,.project-form select:focus,.project-form textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(183,243,74,.13)}
+.form-status.is-success{color:#B7F34A}
+:focus-visible{outline-color:var(--purple)}
+.skip-link{background:var(--purple);color:#11170D}
+.site-foot{background:#0D120E}
+.service-callout{background:radial-gradient(ellipse at 90% 20%,rgba(183,243,74,.09),transparent 50%),#171F18;border-color:var(--line)}
+.availability i{box-shadow:0 0 10px rgba(183,243,74,.45)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+/* Remaining legacy accent selectors mapped to the lime palette */
+.drawer-quicklinks a:hover{border-color:rgba(183,243,74,.48);background:rgba(183,243,74,.08)}
+.project-form input:focus,.project-form select:focus,.project-form textarea:focus{box-shadow:0 0 0 3px rgba(183,243,74,.13)}
+.detail-icon{border-color:rgba(183,243,74,.34);background:rgba(183,243,74,.08);color:#D0FF70}
+.timeline-marker{border-color:rgba(183,243,74,.48);background:rgba(183,243,74,.09);color:#D0FF70}
+.service-callout{background:radial-gradient(ellipse at 90% 20%,rgba(183,243,74,.09),transparent 50%),#171F18}

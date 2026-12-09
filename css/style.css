@@ -263,3 +263,31 @@ body[dir=rtl] .inner-hero-rule{direction:rtl}
   .site-drawer{width:min(430px,calc(100vw - 14px));padding:20px 21px 18px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+
+/* Nevaxil cleanup: remove decorative hero panels and keep layouts compact. */
+.home-hero{grid-template-columns:1fr;min-height:0;padding-top:82px;padding-bottom:82px}
+.home-hero .hero-copy{max-width:760px}
+.home-hero .hero-visual{display:none!important}
+.about-story{display:block;max-width:900px;padding-top:35px;padding-bottom:30px}
+.about-story .about-art{display:none!important}
+.about-compact-hero{padding-bottom:34px}
+.about-compact-story .about-copy{max-width:760px}
+.about-compact-story .about-copy h2{margin-top:16px;margin-bottom:14px}
+.about-compact-story .about-copy p{max-width:650px;font-size:14px}
+.about-compact-values{padding-top:25px;padding-bottom:48px}
+.about-compact-values .values-grid{margin-top:18px}
+.about-compact-values .values-grid article{padding:18px}
+.about-compact-values .values-grid h3{margin:13px 0 7px}
+.about-end{margin-bottom:60px}
+.contact-direct{margin-top:25px}
+.contact-direct a{display:inline-flex;align-items:center;justify-content:center;min-width:92px;width:max-content;padding:10px 18px;border:1px solid rgba(85,217,232,.3);border-radius:4px}
+@media(max-width:760px){
+ .home-hero{padding-top:55px;padding-bottom:58px}
+ .home-hero .hero-copy h1{font-size:clamp(42px,10vw,58px)}
+ .about-compact-hero .inner-hero-grid{gap:15px}
+ .about-compact-values .values-grid{grid-template-columns:1fr;gap:10px}
+ .about-compact-values .values-grid article{padding:15px 17px}
+ .about-compact-values .values-grid h3{margin:8px 0 5px}
+ .about-compact-values .values-grid p{font-size:12px}
+}

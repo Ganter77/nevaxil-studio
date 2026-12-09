@@ -1,8 +1,7 @@
-
 (() => {
   "use strict";
-  const $ = (selector, root=document) => root.querySelector(selector);
-  const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const config = window.PIXELCRAFT_CONFIG || {};
   const translations = window.PIXELCRAFT_TRANSLATIONS || {};
   const drawer = $(".site-drawer");
@@ -12,55 +11,87 @@
   let currentLang = localStorage.getItem("pc-language") === "ar" ? "ar" : "en";
   let previousFocus = null;
 
+  const pageMeta = {
+    en: {
+      home: { title: "Nevaxil — Independent Digital Studio", description: "Nevaxil is an independent digital studio creating responsive websites and digital experiences through clear design, development and practical support." },
+      services: { title: "Services — Nevaxil Studio", description: "Explore Nevaxil's website design, web development, e-commerce and website care services, shaped around clear goals and practical digital experiences." },
+      process: { title: "Our Process — Nevaxil Studio", description: "See how Nevaxil guides digital projects from the first conversation through planning, design, development, testing and a clear final handover." },
+      about: { title: "About — Nevaxil Studio", description: "Learn about Nevaxil, an independent digital studio shaped by clear thinking, honest collaboration and practical, purposeful digital work for businesses." }
+    },
+    ar: {
+      home: { title: "Nevaxil — استوديو رقمي مستقل", description: "نيفكسيل استوديو رقمي مستقل يصمم ويطوّر مواقع وتجارب رقمية واضحة ومتجاوبة، ويجمع بين التصميم والتطوير العملي وتجربة استخدام سهلة للشركات والأعمال." },
+      services: { title: "الخدمات — Nevaxil", description: "اكتشف خدمات نيفكسيل في تصميم المواقع وتطويرها والتجارة الإلكترونية والعناية بالمواقع، مع توضيح ما تتضمنه كل خدمة وكيف تبدأ من أهداف المشروع." },
+      process: { title: "منهجيتنا — Nevaxil", description: "تعرّف على مراحل العمل في نيفكسيل، من المحادثة الأولى وفهم الأهداف إلى تخطيط الصفحات والتصميم والتطوير والاختبار وتسليم الموقع، مع توضيح مخرجات كل مرحلة." },
+      about: { title: "من نحن — Nevaxil", description: "تعرّف على نيفكسيل، استوديو رقمي مستقل يقوم على التفكير الواضح والتعاون الصادق والتنفيذ العملي، مع نبذة عن مبادئ الاستوديو وطريقة العمل في المشاريع." }
+    }
+  };
+
   function applyTranslations(lang) {
     const dict = translations[lang] || translations.en;
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     document.body.dir = lang === "ar" ? "rtl" : "ltr";
-    $$("[data-i18n]").forEach(el => {
+
+    $$('[data-i18n]').forEach(el => {
       const value = dict[el.dataset.i18n];
       if (typeof value === "string") el.textContent = value;
     });
-    $$("[data-i18n-html]").forEach(el => {
+    $$('[data-i18n-html]').forEach(el => {
       const value = dict[el.dataset.i18nHtml];
       if (typeof value === "string") el.innerHTML = value;
     });
-    $$(".language-button").forEach(button => {
+    $$('[data-i18n-placeholder]').forEach(el => {
+      const value = dict[el.dataset.i18nPlaceholder];
+      if (typeof value === "string") el.placeholder = value;
+    });
+    if (trigger) trigger.setAttribute("aria-label", lang === "en" ? "Open navigation menu" : "فتح قائمة التنقل");
+    if (closeButton) closeButton.setAttribute("aria-label", lang === "en" ? "Close navigation" : "إغلاق القائمة");
+    if (drawer) drawer.setAttribute("aria-label", lang === "en" ? "Site navigation" : "قائمة الموقع");
+    const drawerNav = $('.drawer-nav');
+    if (drawerNav) drawerNav.setAttribute("aria-label", lang === "en" ? "Mobile navigation" : "التنقل في الموقع");
+    $$('.language-button').forEach(button => {
       button.textContent = lang === "en" ? "عربي" : "English";
+      button.setAttribute("aria-label", lang === "en" ? "Switch to Arabic" : "Switch to English");
     });
-    $$("[data-language-label]").forEach(el => {
-      el.textContent = lang === "en" ? "English / العربية" : "العربية / English";
-    });
-    $$("[data-current-year]").forEach(el => el.textContent = new Date().getFullYear());
-    const page = document.documentElement.dataset.page;
-    const titles = {
-      en: {home:"Nevaxil — Independent Digital Studio",services:"Services — Nevaxil Studio",process:"Our Process — Nevaxil Studio",about:"About — Nevaxil Studio"},
-      ar: {home:"Nevaxil — استوديو رقمي مستقل",services:"الخدمات — Nevaxil",process:"منهجيتنا — Nevaxil",about:"من نحن — Nevaxil"}
-    };
-    document.title = (titles[lang] && titles[lang][page]) || titles.en.home;
-    document.querySelectorAll("[data-nav]").forEach(link => {
-      if (link.dataset.nav === page) link.setAttribute("aria-current","page");
+    $$('[data-current-year]').forEach(el => el.textContent = new Date().getFullYear());
+
+    const page = document.documentElement.dataset.page || "home";
+    const meta = (pageMeta[lang] || pageMeta.en)[page] || pageMeta.en.home;
+    document.title = meta.title;
+    const description = $('meta[name="description"]');
+    const ogTitle = $('meta[property="og:title"]');
+    const ogDescription = $('meta[property="og:description"]');
+    if (description) description.content = meta.description;
+    if (ogTitle) ogTitle.content = meta.title;
+    if (ogDescription) ogDescription.content = meta.description;
+
+    $$('[data-nav]').forEach(link => {
+      if (link.dataset.nav === page) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     });
-    document.querySelectorAll("[data-email-link]").forEach(link => {
+    $$('[data-email-link]').forEach(link => {
       const email = config.email || "feroun39@gmail.com";
       link.href = `mailto:${email}`;
       link.textContent = email + (link.closest(".contact-direct") ? " ↗" : "");
     });
+
     const whatsappNumber = String(config.whatsapp || "").replace(/[^0-9]/g, "");
-    const whatsappLink = document.querySelector("[data-whatsapp-link]");
+    const whatsappLink = $('[data-whatsapp-link]');
     if (whatsappLink && /^\d{8,15}$/.test(whatsappNumber)) {
       whatsappLink.href = `https://wa.me/${whatsappNumber}`;
       whatsappLink.hidden = false;
       whatsappLink.target = "_blank";
       whatsappLink.rel = "noopener noreferrer";
-    } else if (whatsappLink) {
-      whatsappLink.hidden = true;
-    }
-    document.querySelectorAll("[data-social]").forEach(link => {
+    } else if (whatsappLink) whatsappLink.hidden = true;
+
+    $$('[data-social]').forEach(link => {
       const url = config.social && config.social[link.dataset.social];
-      if (url && /^https:\/\//i.test(url)) { link.href = url; link.hidden = false; link.target="_blank"; link.rel="noopener noreferrer"; }
-      else link.hidden = true;
+      if (url && /^https:\/\//i.test(url)) {
+        link.href = url;
+        link.hidden = false;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      } else link.hidden = true;
     });
     currentLang = lang;
     localStorage.setItem("pc-language", lang);
@@ -70,16 +101,16 @@
     if (!drawer) return;
     previousFocus = document.activeElement;
     document.body.classList.add("drawer-open");
-    drawer.setAttribute("aria-hidden","false");
-    trigger?.setAttribute("aria-expanded","true");
+    drawer.setAttribute("aria-hidden", "false");
+    trigger?.setAttribute("aria-expanded", "true");
     document.body.style.overflow = "hidden";
     closeButton?.focus();
   }
   function closeDrawer() {
     if (!drawer) return;
     document.body.classList.remove("drawer-open");
-    drawer.setAttribute("aria-hidden","true");
-    trigger?.setAttribute("aria-expanded","false");
+    drawer.setAttribute("aria-hidden", "true");
+    trigger?.setAttribute("aria-expanded", "false");
     document.body.style.overflow = "";
     previousFocus?.focus?.();
   }
@@ -92,41 +123,57 @@
     if (event.key === "Tab" && document.body.classList.contains("drawer-open")) {
       const focusable = $$('a[href],button:not([disabled])', drawer).filter(el => !el.hidden);
       if (!focusable.length) return;
-      const first = focusable[0], last = focusable[focusable.length-1];
+      const first = focusable[0], last = focusable[focusable.length - 1];
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     }
   });
 
-  $$("[data-language-toggle]").forEach(button => button.addEventListener("click", () => applyTranslations(currentLang === "en" ? "ar" : "en")));
-
-  $$("[data-filter]").forEach(button => button.addEventListener("click", () => {
-    $$("[data-filter]").forEach(item => item.classList.toggle("is-active", item === button));
-    const selected = button.dataset.filter;
-    $$("[data-category]").forEach(card => {
-      card.hidden = selected !== "all" && card.dataset.category !== selected;
-    });
+  $$('[data-language-toggle]').forEach(button => button.addEventListener("click", () => {
+    applyTranslations(currentLang === "en" ? "ar" : "en");
   }));
 
   const form = $("#projectForm");
-  form?.addEventListener("submit", event => {
+  form?.addEventListener("submit", async event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
-    const data = new FormData(form);
-    const name = String(data.get("name") || "").trim();
-    const email = String(data.get("email") || "").trim();
-    const service = String(data.get("service") || "").trim();
-    const brief = String(data.get("brief") || "").trim();
-    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !service || !brief) return;
-    const subject = encodeURIComponent(`Project enquiry — ${service}`);
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nService: ${service}\n\n${brief}`);
     const status = $("#formStatus");
-    status.textContent = (translations[currentLang] || translations.en)[ "formSuccess" ];
-    window.location.href = `mailto:${config.email || "feroun39@gmail.com"}?subject=${subject}&body=${body}`;
+    const submit = $('button[type="submit"]', form);
+    const dict = translations[currentLang] || translations.en;
+    const honeypot = form.elements.namedItem("bot-field");
+    if (honeypot && honeypot.value.trim()) return;
+
+    if (status) {
+      status.textContent = "";
+      status.classList.remove("is-error", "is-success");
+    }
+    if (submit) submit.disabled = true;
+    try {
+      const body = new URLSearchParams(new FormData(form)).toString();
+      const response = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body
+      });
+      if (!response.ok) throw new Error(`Form submission failed (${response.status})`);
+      if (status) {
+        status.textContent = dict.formSuccess || "Your message has been sent to the studio.";
+        status.classList.add("is-success");
+      }
+      form.reset();
+    } catch (error) {
+      if (status) {
+        status.textContent = dict.formError || "Your message could not be sent. Please try again.";
+        status.classList.add("is-error");
+      }
+    } finally {
+      if (submit) submit.disabled = false;
+    }
   });
 
   const header = $(".site-header");
   const onScroll = () => header?.classList.toggle("is-scrolled", window.scrollY > 8);
-  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
   applyTranslations(currentLang);
 })();
