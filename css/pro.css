@@ -69,7 +69,36 @@ body.drawer-open .site-drawer{transform:translateX(0)}
 .process-end{margin-top:38px}
 @media(max-width:720px){.site-drawer{width:min(270px,calc(100vw - 56px));padding:10px 14px 12px}.footer-main{grid-template-columns:1fr;gap:25px}.footer-main>div:first-child{grid-column:auto}.drawer-nav>a{min-height:46px}.process-end{margin-top:18px}}
 
-.form-status.is-success{color:#69d9b2}.form-status.is-error{color:#ff9b9b}.form-submit:disabled{opacity:.65;cursor:wait}
+.form-status.is-success{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  margin-top:16px;
+  padding:14px 16px;
+  border:1px solid rgba(183,243,74,.28);
+  border-radius:12px;
+  background:rgba(183,243,74,.08);
+  color:#D0FF70;
+  font-size:.92rem;
+  line-height:1.7;
+  animation:formStatusIn .25s ease-out;
+}
+.form-status.is-success::before{
+  content:"✓";
+  display:grid;
+  place-items:center;
+  flex:0 0 23px;
+  width:23px;
+  height:23px;
+  border-radius:50%;
+  background:rgba(183,243,74,.16);
+  color:#B7F34A;
+  font-weight:800;
+}
+@keyframes formStatusIn{
+  from{opacity:0;transform:translateY(5px)}
+  to{opacity:1;transform:translateY(0)}
+}.form-status.is-error{color:#ff9b9b}.form-submit:disabled{opacity:.65;cursor:wait}
 
 /* Mockup labels are visual details, not interactive controls. */
 .restaurant-layout>.mockup-cta,.commerce-window>.mockup-cta{position:absolute;bottom:23px;left:25px;display:inline-block;background:transparent;color:#f7eee7;font-size:8px;letter-spacing:1.1px;padding:0 0 5px;border-bottom:1px solid rgba(255,255,255,.58);pointer-events:none}
@@ -124,7 +153,7 @@ h1 em,h2 em{color:var(--purple)}
 .service-detail li::marker{color:var(--purple)}
 .timeline-marker{border-color:rgba(183,243,74,.5);background:rgba(183,243,74,.09);color:#D0FF70}
 .project-form input:focus,.project-form select:focus,.project-form textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(183,243,74,.13)}
-.form-status.is-success{color:#B7F34A}
+
 :focus-visible{outline-color:var(--purple)}
 .skip-link{background:var(--purple);color:#11170D}
 .site-foot{background:#0D120E}

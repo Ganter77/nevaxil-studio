@@ -134,6 +134,17 @@
   }));
 
   const form = $("#projectForm");
+  const status = $("#formStatus");
+
+  const clearFormStatus = () => {
+    if (!status) return;
+    status.textContent = "";
+    status.classList.remove("is-success", "is-error");
+  };
+
+  form?.addEventListener("input", clearFormStatus);
+  form?.addEventListener("change", clearFormStatus);
+
   form?.addEventListener("submit", event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
@@ -171,15 +182,16 @@
 
     const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-    const status = $("#formStatus");
+    window.location.href = mailto;
+    form.reset();
+
     if (status) {
-      status.textContent = dict.formSuccess || "Your email app should open now.";
+      status.textContent = dict.formSuccess || "Your email app should open now. Send the message to complete your enquiry.";
       status.classList.remove("is-error");
       status.classList.add("is-success");
     }
-
-    window.location.href = mailto;
   });
+
 
   const header = $(".site-header");
   const onScroll = () => header?.classList.toggle("is-scrolled", window.scrollY > 8);
